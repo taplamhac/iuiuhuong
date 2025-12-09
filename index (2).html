@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tha lỗi cho anh nhaaa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600&display=swap');
+
+        body {
+            background: linear-gradient(180deg, #ffdde1 0%, #ee9ca7 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #d63384;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Hiệu ứng chữ từng dòng */
+        .line {
+            opacity: 0;
+            font-size: 1.3rem;
+            color: #b52762;
+            font-weight: bold;
+            margin: 5px 0;
+            transition: opacity 0.8s ease-in;
+        }
+
+        .heart-box { 
+            margin: 20px auto; 
+            width: 100px; 
+            height: 100px; 
+            position: relative; 
+            animation: heartbeat 1.2s infinite; 
+        }
+
+        .heart {
+            background-color: #ff3860;
+            height: 50px;
+            position: relative;
+            transform: rotate(-45deg);
+            width: 50px;
+            top: 0;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            background-color: #ff3860;
+            border-radius: 50%;
+            height: 50px;
+            position: absolute;
+            width: 50px;
+        }
+
+        .heart:before { top: -25px; left: 0; }
+        .heart:after { left: 25px; top: 0; }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            z-index: 2;
+        }
+
+        #noBtn {
+            background-color: #ff3860;
+            color: white;
+            position: relative;
+            transition: all 0.3s ease-out;
+        }
+
+        #message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #message h2 {
+            font-family: 'Pacifico', cursive;
+            color: #d63384;
+            font-size: 3rem;
+        }
+
+        #message img {
+            max-width: 80%;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* --- Trái tim bay --- */
+        .heart-float {
+            position: fixed;
+            top: -20px;
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: floatDown 4s linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            70% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) translateX(-30px);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NHẠC NỀN -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2023/03/05/audio_0e94a8a2f3.mp3?filename=sad-romantic-piano-140255.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+        <h1>Tha lỗi cho anh nhé bé iu <3</h1>
+
+        <div id="lines">
+            <div class="line">🌷 Anh xin lỗi…</div>
+            <div class="line">🌷 Vì đã khiến em buồn…</div>
+            <div class="line">🌷 Nếu được, cho anh sửa lại tất cả…</div>
+            <div class="line">🌷 Anh thương em nhiều lắm…</div>
+            <div class="line">🌷 Đừng giận anh nữa nha…</div>
+        </div>
+
+        <div class="heart-box">
+            <div class="heart"></div>
+        </div>
+
+        <div class="buttons">
+            <button id="yesBtn">Có nha</button>
+            <button id="noBtn">Khônggg</button>
+        </div>
+    </div>
+
+    <div id="message">
+        <h2>Yayy! Yêu em nhiều lắm á! ❤️</h2>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cat">
+        <p style="margin-top:20px; font-size: 1.2rem;">Hết giận rồi thì đi ăn nhaaa!</p>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const bgMusic = document.getElementById('bgMusic');
+
+        let scaleSize = 1;
+
+        const pleadingText = [
+            "Anh xin lỗi màaaa 🥺",
+            "Tha cho anh nha 😭",
+            "Hổng tha anh khóc á...",
+            "Bé ơi tha cho anh điii",
+            "Lần này thật sự xin lỗi ❤️",
+            "Năn nỉ lun ó bé 😢",
+            "Bấm Có đi anh thương!"
+        ];
+
+        let pleadingIndex = 0;
+
+        document.body.addEventListener("click", function() {
+            bgMusic.play().catch(() => {});
+        }, { once: true });
+
+        function moveButton() {
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const containerWidth = window.innerWidth;
+            const containerHeight = window.innerHeight;
+
+            const maxX = containerWidth - btnWidth - 20;
+            const maxY = containerHeight - btnHeight - 20;
+
+            const randomX = Math.floor(Math.random() * maxX) + 10;
+            const randomY = Math.floor(Math.random() * maxY) + 10;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+
+            scaleSize += 0.4;
+            yesBtn.style.transform = `scale(${scaleSize})`;
+
+            noBtn.innerText = pleadingText[pleadingIndex];
+            pleadingIndex = (pleadingIndex + 1) % pleadingText.length;
+
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', function() {
+            message.style.display = 'flex';
+        });
+
+        // --- Hiệu ứng xuất hiện từng dòng chữ ---
+        const lines = document.querySelectorAll(".line");
+        let delay = 500;
+
+        lines.forEach((line, index) => {
+            setTimeout(() => {
+                line.style.opacity = 1;
+            }, delay * (index + 1));
+        });
+
+        // --- Trái tim bay ---
+        function createFlyingHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart-float");
+            heart.textContent = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+
+            const size = Math.random() * 15 + 20;
+            heart.style.fontSize = size + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        setInterval(createFlyingHeart, 600);
+
+    </script>
+
+</body>
+</html>
